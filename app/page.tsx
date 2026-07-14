@@ -14,7 +14,7 @@ export default function Dashboard() {
   useEffect(() => {
     async function fetchAllStats() {
       try {
-        const base = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'
+        const base = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '')
         const endpoints = [
           'academic-sessions/stats',
           'classes/stats',
